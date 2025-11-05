@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { Inter } from 'next/font/google';
@@ -8,8 +9,8 @@ import AppProvider from '@/components/app-provider';
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 export const metadata: Metadata = {
-  title: 'Sopera - Stream. Story. Emotion.',
-  description: 'Sopera - Indonesian Film Streaming Platform',
+  title: 'CineScroll - Binge-worthy vertical dramas, made for Indonesian',
+  description: 'CineScroll - Indonesian Film Streaming Platform',
 };
 
 export default function RootLayout({

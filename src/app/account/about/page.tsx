@@ -16,14 +16,14 @@ export default function AboutPage() {
             <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
                 <ArrowLeft className="h-6 w-6" />
             </Button>
-            <h1 className="text-2xl font-bold text-center">About Sopera</h1>
+            <h1 className="text-2xl font-bold text-center">About CineScroll</h1>
         </div>
 
       <div className="flex-grow flex flex-col items-center justify-center text-center">
           <Logo className="h-24 w-auto mb-4" />
-          <h2 className="text-lg font-semibold">Sopera Version 1.0.0</h2>
+          <h2 className="text-lg font-semibold">CineScroll Version 1.0.0</h2>
           <p className="text-muted-foreground mt-2 max-w-md">
-            Sopera is home to the best stories from Indonesia. Enjoy thousands of hours of quality films and drama series, directly from talented local filmmakers.
+            Binge-worthy vertical dramas, made for Indonesian. Enjoy thousands of hours of quality films and drama series, directly from talented local filmmakers.
           </p>
       </div>
 
@@ -43,7 +43,7 @@ export default function AboutPage() {
           </Link>
       </div>
        <p className="text-xs text-muted-foreground text-center mt-6">
-            © {new Date().getFullYear()} Sopera. All Rights Reserved.
+            © {new Date().getFullYear()} CineScroll. All Rights Reserved.
         </p>
     </div>
   );
