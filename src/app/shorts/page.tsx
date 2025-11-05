@@ -1,5 +1,6 @@
+
 'use client';
-import { movies } from '@/lib/data';
+import { Movie, movies } from '@/lib/data';
 import React, { useRef, useState, useEffect } from 'react';
 import { ShortsPlayer } from '@/components/shorts/shorts-player';
 import { useInView } from 'react-intersection-observer';
@@ -9,13 +10,13 @@ export default function ShortsPage() {
 
   const shorts = Array.from({ length: shortCount }, (_, i) => {
     const movieIndex = i % movies.length;
-    const videoIndex = i % 5;
+    const videoIndex = (i % 5) + 1;
     const originalMovie = movies[movieIndex];
     
     return {
       ...originalMovie,
       id: (originalMovie.id * 1000) + i, // Create a unique ID
-      videoUrl: `/video${videoIndex + 1}.mp4`,
+      videoUrl: `/video${videoIndex}.mp4`,
     };
   });
 
@@ -51,7 +52,7 @@ function ShortItem({
   isActive,
   setActiveShortId,
 }: {
-  short: (typeof movies[0]) & { id: number };
+  short: Movie & { id: number; videoUrl: string };
   isActive: boolean;
   setActiveShortId: (id: number) => void;
 }) {

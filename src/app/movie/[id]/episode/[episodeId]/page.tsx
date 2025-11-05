@@ -1,3 +1,4 @@
+
 'use client';
 import { Movie, movies } from '@/lib/data';
 import React, { useRef, useState, useEffect } from 'react';
@@ -18,12 +19,12 @@ export default function EpisodePage() {
   const episodeCount = 50;
   const episodes = Array.from({ length: episodeCount }, (_, i) => {
     const episodeNum = i + 1;
-    const videoIndex = (episodeNum - 1) % 5;
+    const videoIndex = (i % 5) + 1;
     return {
       ...movie,
       id: movie.id * 100 + episodeNum,
       title: `${movie.title} - Episode ${episodeNum}`,
-      videoUrl: `/video${videoIndex + 1}.mp4`,
+      videoUrl: `/video${videoIndex}.mp4`,
     };
   });
 
@@ -69,7 +70,7 @@ function EpisodeItem({
   isActive,
   setActiveEpisodeId,
 }: {
-  episode: Movie & { id: number; };
+  episode: Movie & { id: number; videoUrl: string };
   isActive: boolean;
   setActiveEpisodeId: (id: number) => void;
 }) {

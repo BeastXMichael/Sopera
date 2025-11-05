@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { Movie } from '@/lib/data';
@@ -14,7 +15,7 @@ export function ShortsPlayer({
   short,
   isActive,
 }: {
-  short: Movie;
+  short: Movie & { videoUrl: string };
   isActive: boolean;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -29,12 +30,12 @@ export function ShortsPlayer({
     if (!video) return;
 
     if (isActive) {
-      video.currentTime = 0; // Reset video to the beginning
+      video.currentTime = 0;
       const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise.catch(error => {
-          // Autoplay was prevented. This can happen if the video is not muted.
-          console.error("Video autoplay failed:", error);
+          console.error("Video autoplay was prevented:", error);
+          // Auto-play was prevented. Show a UI element to let the user manually start playback.
         });
       }
     } else {
@@ -44,9 +45,9 @@ export function ShortsPlayer({
 
   const toggleMute = () => {
     if (videoRef.current) {
-      const currentlyMuted = !videoRef.current.muted;
-      videoRef.current.muted = currentlyMuted;
-      setIsMuted(currentlyMuted);
+      const newMuted = !videoRef.current.muted;
+      videoRef.current.muted = newMuted;
+      setIsMuted(newMuted);
     }
   };
 
@@ -98,6 +99,7 @@ export function ShortsPlayer({
         muted
         playsInline
         className="h-full w-full object-contain"
+        preload="auto"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
 
