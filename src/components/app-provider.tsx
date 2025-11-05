@@ -40,7 +40,12 @@ export default function AppProvider({ children }: { children: React.ReactNode })
   }
   
   if (isPlayerPage) {
-    return <main className="h-full">{children}</main>;
+    return (
+      <div className="flex flex-col h-screen">
+        <main className="flex-1 overflow-y-auto pb-16">{children}</main>
+        <BottomNav />
+      </div>
+    );
   }
 
   if (isShortsPage) {

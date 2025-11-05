@@ -34,7 +34,7 @@ export default function EpisodePage() {
   return (
     <div
       ref={containerRef}
-      className="h-screen snap-y snap-mandatory overflow-y-scroll overflow-x-hidden no-scrollbar"
+      className="h-full snap-y snap-mandatory overflow-y-scroll overflow-x-hidden no-scrollbar"
     >
       {episodes.map((episode) => (
         <EpisodeItem
