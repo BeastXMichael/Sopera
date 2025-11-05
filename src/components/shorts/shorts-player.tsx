@@ -30,12 +30,16 @@ export function ShortsPlayer({
     if (!video) return;
 
     if (isActive) {
-      video.currentTime = 0;
+      video.currentTime = 0; // Reset video to the beginning
       const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise.catch(error => {
-          console.error("Video autoplay was prevented:", error);
-          // Auto-play was prevented. Show a UI element to let the user manually start playback.
+          // Autoplay was prevented. This can happen if the video is not muted.
+          // We will force mute it and try again.
+          console.error("Video autoplay error:", error);
+          setIsMuted(true);
+          video.muted = true;
+          video.play().catch(err => console.error("Second play attempt failed:", err));
         });
       }
     } else {
@@ -96,8 +100,8 @@ export function ShortsPlayer({
         ref={videoRef}
         src={short.videoUrl}
         loop
-        muted
-        playsInline
+        muted={isMuted}
+        playsInline // Essential for autoplay on iOS
         className="h-full w-full object-contain"
         preload="auto"
       />
