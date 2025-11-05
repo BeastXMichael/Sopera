@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { Comment, Movie } from '@/lib/data';
@@ -229,17 +230,17 @@ export function ShortsPlayer({
         </Button>
       </div>
       
-      <div className="absolute bottom-20 left-4 right-4 text-white z-10">
-        <div className="flex justify-between items-end">
-            <div className="max-w-[70%]">
+      <div className="absolute bottom-16 left-0 right-0 px-4 text-white z-10">
+          <div className="flex justify-between items-end">
+              <div className="max-w-[70%] space-y-2">
                  <Link href={`/movie/${short.id}`}>
                     <h3 className="font-semibold hover:underline">{short.title}</h3>
                   </Link>
                   <p className="text-xs text-white/80 line-clamp-2">
                     {short.description}
                   </p>
-            </div>
-            <div className="flex flex-col items-center gap-4">
+              </div>
+              <div className="flex flex-col items-center gap-4">
                 <Button
                   variant="ghost"
                   size="icon"
@@ -269,8 +270,9 @@ export function ShortsPlayer({
                   <Send className="h-7 w-7" />
                 </Button>
               </div>
-        </div>
+          </div>
       </div>
+
 
       <div className="absolute top-4 right-4 z-10">
         <Button
