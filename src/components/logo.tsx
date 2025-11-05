@@ -7,7 +7,7 @@ const Logo = React.forwardRef<
   Omit<React.ComponentProps<typeof Image>, 'src' | 'alt'>
 >(({ className, ...props }, ref) => {
   return (
-    <img
+    <Image
       ref={ref}
       src="https://i.imgur.com/G5294fF.png"
       alt="Sopera Logo"
