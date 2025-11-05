@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -26,7 +27,7 @@ function HeaderComponent() {
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-8">
               <Link href="/" className="flex-shrink-0">
-                <Logo className="h-14" />
+                <Logo className="h-20" />
               </Link>
             </div>
 
