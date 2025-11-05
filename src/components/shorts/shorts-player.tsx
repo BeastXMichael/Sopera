@@ -3,11 +3,13 @@
 import { getImageUrl } from '@/lib/utils';
 import type { Movie } from '@/lib/data';
 import { ArrowLeft, Heart, MessageCircle, Send, Volume2, VolumeX } from 'lucide-react';
-import Image from 'next/image';
 import React, { useEffect, useRef, useState } from 'react';
 import { Button } from '../ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
+import { cn } from '@/lib/utils';
+
 
 export function ShortsPlayer({
   short,
@@ -19,10 +21,13 @@ export function ShortsPlayer({
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isLiked, setIsLiked] = useState(false);
+  const [likeCount, setLikeCount] = useState(12300);
   const router = useRouter();
+  const { toast } = useToast();
+
 
   const poster = getImageUrl(short.posterImageId);
-  const userAvatar = getImageUrl('avatar-default');
 
   useEffect(() => {
     const video = videoRef.current;
@@ -50,6 +55,33 @@ export function ShortsPlayer({
     router.back();
   };
 
+  const handleLike = () => {
+    setIsLiked(!isLiked);
+    setLikeCount(isLiked ? likeCount - 1 : likeCount + 1);
+  };
+  
+  const handleComment = () => {
+    toast({
+        title: "Segera Hadir",
+        description: "Fitur komentar akan segera tersedia!",
+    });
+  };
+
+  const handleShare = () => {
+    toast({
+        title: "Tautan Disalin",
+        description: "Tautan video telah disalin ke clipboard.",
+    });
+    navigator.clipboard.writeText(window.location.href);
+  };
+
+  const formatCount = (num: number) => {
+    if (num >= 1000) {
+        return (num / 1000).toFixed(1) + 'k';
+    }
+    return num.toString();
+  }
+
   return (
     <div className="relative h-full w-full bg-black">
       <video
@@ -70,29 +102,24 @@ export function ShortsPlayer({
       </div>
 
       <div className="absolute bottom-16 left-4 right-4 text-white z-10">
-        <div className="flex items-center gap-2 mb-2">
-          <Avatar className="w-8 h-8 border-2 border-white">
-            <AvatarImage src={userAvatar.src} />
-            <AvatarFallback>S</AvatarFallback>
-          </Avatar>
-          <p className="font-bold text-sm">@{short.genre.toLowerCase().replace(' ', '_')}_lover</p>
-        </div>
-        <h3 className="font-semibold">{short.title}</h3>
+        <Link href={`/movie/${short.id}`}>
+            <h3 className="font-semibold hover:underline">{short.title}</h3>
+        </Link>
         <p className="text-xs text-white/80 line-clamp-2">
           {short.description}
         </p>
       </div>
 
       <div className="absolute right-2 bottom-16 flex flex-col items-center gap-4 z-10">
-        <Button variant="ghost" size="icon" className="text-white h-12 w-12 flex-col gap-1">
-          <Heart className="h-7 w-7" />
-          <span className="text-xs">12.3k</span>
+        <Button variant="ghost" size="icon" onClick={handleLike} className="text-white h-12 w-12 flex-col gap-1">
+          <Heart className={cn("h-7 w-7", isLiked && "fill-red-500 text-red-500")} />
+          <span className="text-xs">{formatCount(likeCount)}</span>
         </Button>
-        <Button variant="ghost" size="icon" className="text-white h-12 w-12 flex-col gap-1">
+        <Button variant="ghost" size="icon" onClick={handleComment} className="text-white h-12 w-12 flex-col gap-1">
           <MessageCircle className="h-7 w-7" />
            <span className="text-xs">1.2k</span>
         </Button>
-        <Button variant="ghost" size="icon" className="text-white h-12 w-12">
+        <Button variant="ghost" size="icon" onClick={handleShare} className="text-white h-12 w-12">
           <Send className="h-7 w-7" />
         </Button>
       </div>
