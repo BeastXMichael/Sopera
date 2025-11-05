@@ -1,3 +1,100 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "avatar-default",
+      "description": "Default user avatar",
+      "imageUrl": "https://images.unsplash.com/photo-1610014197264-b8c410ac3fe2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwcm9maWxlJTIwcGVyc29ufGVufDB8fHx8MTc2MjI2Mzg3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "profile person"
+    },
+    {
+      "id": "hero-cinta-musim-hujan",
+      "description": "Hero image for Cinta di Musim Hujan",
+      "imageUrl": "https://images.unsplash.com/photo-1707525269052-15dd19fcdc83?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb3VwbGUlMjByYWlufGVufDB8fHx8MTc2MjI4NTUyNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "couple rain"
+    },
+    {
+      "id": "movie-poster-1",
+      "description": "Movie poster for 'Senja di Pelabuhan'",
+      "imageUrl": "https://images.unsplash.com/photo-1721222321954-d214719d1507?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxoYXJib3IlMjBzdW5zZXR8ZW58MHx8fHwxNzYyMzI0OTA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "harbor sunset"
+    },
+    {
+      "id": "movie-poster-2",
+      "description": "Movie poster for 'Gema di Lembah Sunyi'",
+      "imageUrl": "https://images.unsplash.com/photo-1681196488666-096a2d8f3b25?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx2YWxsZXklMjBtb3VudGFpbnN8ZW58MHx8fHwxNzYyMjgyODY3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "valley mountains"
+    },
+    {
+      "id": "movie-poster-3",
+      "description": "Movie poster for 'Malam Terkutuk'",
+      "imageUrl": "https://images.unsplash.com/photo-1583437624797-0e3348843acd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxoYXVudGVkJTIwaG91c2V8ZW58MHx8fHwxNzYyMjc4NDk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "haunted house"
+    },
+    {
+      "id": "movie-poster-4",
+      "description": "Movie poster for 'Secangkir Kopi Pahit'",
+      "imageUrl": "https://images.unsplash.com/photo-1497515114629-f71d768fd07c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb2ZmZWUlMjBjdXB8ZW58MHx8fHwxNzYyMzI0OTA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "coffee cup"
+    },
+    {
+      "id": "movie-poster-5",
+      "description": "Movie poster for 'Bayang-Bayang Masa Lalu'",
+      "imageUrl": "https://images.unsplash.com/photo-1736359783721-1a22f7041556?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c2lsaG91ZXR0ZSUyMHBhc3R8ZW58MHx8fHwxNzYyMzI0OTA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "silhouette past"
+    },
+    {
+      "id": "movie-poster-6",
+      "description": "Movie poster for 'Jejak Langkah di Pasir'",
+      "imageUrl": "https://images.unsplash.com/photo-1708904982869-6e7f962c0925?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmb290cHJpbnRzJTIwc2FuZHxlbnwwfHx8fDE3NjIzMjQ5MDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "footprints sand"
+    },
+    {
+      "id": "movie-poster-7",
+      "description": "Movie poster for 'Melodi Patah Hati'",
+      "imageUrl": "https://images.unsplash.com/photo-1682965637063-ee8066428da8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxicm9rZW4lMjBndWl0YXJ8ZW58MHx8fHwxNzYyMzI0OTA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "broken guitar"
+    },
+    {
+      "id": "movie-poster-8",
+      "description": "Movie poster for 'Rumah Nenek'",
+      "imageUrl": "https://images.unsplash.com/photo-1454875392665-2ac2c85e8d3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxvbGQlMjB3b21hbnxlbnwwfHx8fDE3NjIzMjM0NDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "old woman"
+    },
+    {
+      "id": "movie-poster-9",
+      "description": "Movie poster for 'Di Bawah Langit Jakarta'",
+      "imageUrl": "https://images.unsplash.com/photo-1718729362445-51d2da1ee7a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxqYWthcnRhJTIwc2t5bGluZXxlbnwwfHx8fDE3NjIzMjQ5MDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "jakarta skyline"
+    },
+    {
+      "id": "movie-poster-10",
+      "description": "Movie poster for 'Surat Untukmu'",
+      "imageUrl": "https://images.unsplash.com/photo-1742415888221-7c234f35bade?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxsZXR0ZXIlMjBlbnZlbG9wZXxlbnwwfHx8fDE3NjIzMjQ5MDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "letter envelope"
+    },
+    {
+      "id": "short-form-1",
+      "description": "Short form video thumbnail 1",
+      "imageUrl": "https://images.unsplash.com/photo-1661336509177-b5c7838b8865?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkYW5jaW5nJTIwc3RyZWV0fGVufDB8fHx8MTc2MjI1MDU2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dancing street"
+    },
+    {
+      "id": "short-form-2",
+      "description": "Short form video thumbnail 2",
+      "imageUrl": "https://images.unsplash.com/photo-1675110256122-07ec92d7cb4f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjb29raW5nJTIwZm9vZHxlbnwwfHx8fDE3NjIyODIyNzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cooking food"
+    },
+    {
+      "id": "short-form-3",
+      "description": "Short form video thumbnail 3",
+      "imageUrl": "https://images.unsplash.com/photo-1597237154674-1a0d2274cef4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjYXQlMjBmdW5ueXxlbnwwfHx8fDE3NjIzMjQ5MDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cat funny"
+    },
+    {
+      "id": "short-form-4",
+      "description": "Short form video thumbnail 4",
+      "imageUrl": "https://images.unsplash.com/photo-1587656107490-098cfbac52fb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0cmF2ZWwlMjB2bG9nfGVufDB8fHx8MTc2MjI2MzM3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "travel vlog"
+    }
+  ]
 }
