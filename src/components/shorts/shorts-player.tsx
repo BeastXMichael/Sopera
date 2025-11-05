@@ -59,7 +59,7 @@ function CommentSheet({
           animate={{ y: '0%' }}
           exit={{ y: '100%' }}
           transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-          className="absolute bottom-0 left-0 right-0 h-[80vh] bg-background rounded-t-2xl z-20 flex flex-col p-4 border-t"
+          className="absolute bottom-0 left-0 right-0 h-[50vh] bg-background rounded-t-2xl z-20 flex flex-col p-4 border-t"
         >
           <div className="flex justify-center items-center relative mb-4">
              <h2 className="font-semibold">{comments.length} Komentar</h2>
@@ -151,8 +151,11 @@ export function ShortsPlayer({
     if (isActive) {
       video.currentTime = 0;
       video.play().catch((error) => {
-        // Autoplay was prevented.
         console.error('Video autoplay was prevented:', error);
+        // Fallback to muted autoplay if unmuted fails
+        video.muted = true;
+        setIsMuted(true);
+        video.play();
       });
     } else {
       video.pause();
@@ -235,7 +238,7 @@ export function ShortsPlayer({
           </p>
       </div>
 
-      <div className="absolute bottom-16 right-4 flex flex-col items-center gap-4 z-10">
+      <div className="absolute bottom-28 right-4 flex flex-col items-center gap-4 z-10">
         <Button
           variant="ghost"
           size="icon"
