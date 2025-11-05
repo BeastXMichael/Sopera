@@ -2,11 +2,12 @@
 
 import { getImageUrl } from '@/lib/utils';
 import type { Movie } from '@/lib/data';
-import { Heart, MessageCircle, Send, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, Heart, MessageCircle, Send, Volume2, VolumeX } from 'lucide-react';
 import Image from 'next/image';
 import React, { useEffect, useRef, useState } from 'react';
 import { Button } from '../ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { useRouter } from 'next/navigation';
 
 export function ShortsPlayer({
   short,
@@ -18,6 +19,7 @@ export function ShortsPlayer({
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
+  const router = useRouter();
 
   const poster = getImageUrl(short.posterImageId);
   const userAvatar = getImageUrl('avatar-default');
@@ -44,6 +46,10 @@ export function ShortsPlayer({
     }
   };
 
+  const handleBack = () => {
+    router.back();
+  };
+
   return (
     <div className="relative h-full w-full bg-black">
       <video
@@ -56,6 +62,12 @@ export function ShortsPlayer({
         poster={poster.src}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+
+      <div className="absolute top-4 left-4 z-10">
+        <Button variant="ghost" size="icon" onClick={handleBack} className="bg-black/30 hover:bg-black/50 text-white">
+          <ArrowLeft className="h-6 w-6" />
+        </Button>
+      </div>
 
       <div className="absolute bottom-16 left-4 right-4 text-white z-10">
         <div className="flex items-center gap-2 mb-2">
