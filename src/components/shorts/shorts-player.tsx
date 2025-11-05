@@ -238,7 +238,7 @@ export function ShortsPlayer({
         </Button>
       </div>
       
-      <div className="absolute bottom-4 left-0 right-0 px-4 text-white z-10">
+      <div className="absolute bottom-0 left-0 right-0 px-4 text-white z-10 pb-[calc(env(safe-area-inset-bottom)+1rem)]">
           <div className="flex justify-between items-end">
               <div className="max-w-[70%] space-y-2">
                  <Link href={`/movie/${short.movieId}`}>
