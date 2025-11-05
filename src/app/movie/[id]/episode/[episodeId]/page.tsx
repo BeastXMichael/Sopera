@@ -24,7 +24,7 @@ export default function EpisodePage() {
       ...movie,
       id: movie.id * 100 + episodeNum,
       title: `${movie.title} - Episode ${episodeNum}`,
-      videoUrl: `/video${videoIndex}.mp4`,
+      videoUrl: `/video${videoIndex}.MP4`,
     };
   });
 

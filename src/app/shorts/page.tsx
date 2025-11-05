@@ -16,7 +16,7 @@ export default function ShortsPage() {
     return {
       ...originalMovie,
       id: (originalMovie.id * 1000) + i, // Create a unique ID
-      videoUrl: `/video${videoIndex}.mp4`,
+      videoUrl: `/video${videoIndex}.MP4`,
     };
   });
 
