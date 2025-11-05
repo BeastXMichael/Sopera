@@ -5,7 +5,21 @@ import { ShortsPlayer } from '@/components/shorts/shorts-player';
 import { useInView } from 'react-intersection-observer';
 
 export default function ShortsPage() {
-  const shorts = movies.slice(0, 5);
+  const numVideos = 5;
+  const shortCount = 50; // Create a larger number of shorts for infinite looping illusion
+
+  const shorts = Array.from({ length: shortCount }, (_, i) => {
+    const movieIndex = i % movies.length;
+    const videoIndex = i % numVideos;
+    const originalMovie = movies[movieIndex];
+    
+    return {
+      ...originalMovie,
+      id: (originalMovie.id * 1000) + i, // Create a unique ID
+      videoUrl: `/video${videoIndex + 1}.mp4`,
+    };
+  });
+
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeShortId, setActiveShortId] = useState<number | null>(null);
 
