@@ -26,9 +26,6 @@ export function ShortsPlayer({
   const router = useRouter();
   const { toast } = useToast();
 
-
-  const poster = getImageUrl(short.posterImageId);
-
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -99,7 +96,6 @@ export function ShortsPlayer({
         muted
         playsInline
         className="h-full w-full object-contain"
-        poster={poster.src}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
 
