@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Separator } from '@/components/ui/separator';
 import { ArrowLeft, CreditCard, Receipt } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import React from 'react';
 
 export default function PaymentPage() {
     const router = useRouter();
