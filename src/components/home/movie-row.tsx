@@ -21,7 +21,7 @@ export function MovieRow({ title, movies }: MovieRowProps) {
   return (
     <div className="w-full">
       <h2 className="text-xl font-bold mb-3 px-4">{title}</h2>
-      <Carousel setApi={setApi} opts={{ align: 'start', loop: true }}>
+      <Carousel setApi={setApi} opts={{ align: 'start' }}>
         <CarouselContent className="-ml-2">
           {movies.map((movie) => (
             <CarouselItem

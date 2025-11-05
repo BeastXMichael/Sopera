@@ -7,10 +7,26 @@ import BottomNav from './bottom-nav';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence } from 'framer-motion';
 
+function AppLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const isPlayerPage = pathname.includes('/episode/');
+
+  if (isPlayerPage) {
+    return <main className="flex-1 h-full overflow-y-auto">{children}</main>;
+  }
+
+  return (
+    <>
+      <Header />
+      <main className="flex-1 pt-24 overflow-y-auto pb-16">{children}</main>
+      <BottomNav />
+    </>
+  );
+}
+
 export default function AppProvider({ children }: { children: React.ReactNode }) {
   const [showCover, setShowCover] = useState(true);
   const [isMounted, setIsMounted] = useState(false);
-  const pathname = usePathname();
 
   useEffect(() => {
     setIsMounted(true);
@@ -24,18 +40,9 @@ export default function AppProvider({ children }: { children: React.ReactNode })
     sessionStorage.setItem('sopera_visited', 'true');
     setShowCover(false);
   };
-
-  const isPlayerPage = pathname.includes('/episode/');
-  const isShortsPage = pathname === '/shorts';
-  const shouldShowHeader = !isPlayerPage;
-  const shouldShowBottomNav = !isPlayerPage;
-
+  
   if (!isMounted) {
-    return (
-      <div className="flex justify-center items-center min-h-screen bg-black">
-        <div className="w-full max-w-sm h-screen bg-background" />
-      </div>
-    );
+    return <div className="w-full h-screen bg-background" />;
   }
 
   return (
@@ -46,15 +53,7 @@ export default function AppProvider({ children }: { children: React.ReactNode })
       
       {!showCover && (
         <div className="flex flex-col h-screen">
-          {isPlayerPage ? (
-            <main className="flex-1 overflow-y-auto">{children}</main>
-          ) : (
-            <>
-              <Header />
-              <main className="flex-1 pt-24 overflow-y-auto pb-16">{children}</main>
-              <BottomNav />
-            </>
-          )}
+          <AppLayout>{children}</AppLayout>
         </div>
       )}
     </>

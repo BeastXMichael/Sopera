@@ -16,8 +16,7 @@ const navItems = [
   { href: '/account', label: 'Account', icon: User },
 ];
 
-export default function Header() {
-  const pathname = usePathname();
+function HeaderComponent() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   return (
@@ -49,3 +48,6 @@ export default function Header() {
     </>
   );
 }
+
+const Header = React.memo(HeaderComponent);
+export default Header;
