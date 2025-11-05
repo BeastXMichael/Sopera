@@ -25,6 +25,7 @@ export default function AppProvider({ children }: { children: React.ReactNode })
   };
 
   const isPlayerPage = pathname.includes('/episode/');
+  const isShortsPage = pathname === '/shorts';
 
   if (!isMounted) {
     return (
@@ -39,13 +40,23 @@ export default function AppProvider({ children }: { children: React.ReactNode })
   }
   
   if (isPlayerPage) {
-    return <main>{children}</main>;
+    return <main className="h-full">{children}</main>;
+  }
+
+  if (isShortsPage) {
+    return (
+        <div className="flex flex-col h-screen">
+            <Header />
+            <main className="flex-1 pt-16 md:pt-20 overflow-y-auto pb-16">{children}</main>
+            <BottomNav />
+        </div>
+    );
   }
 
   return (
     <div className="flex flex-col h-screen">
       <Header />
-      <main className="flex-1 pt-16 md:pt-20 overflow-y-auto">{children}</main>
+      <main className="flex-1 pt-16 md:pt-20 overflow-y-auto pb-16">{children}</main>
       <BottomNav />
     </div>
   );

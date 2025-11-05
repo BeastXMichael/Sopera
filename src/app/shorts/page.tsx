@@ -19,7 +19,7 @@ export default function ShortsPage() {
   return (
     <div
       ref={containerRef}
-      className="h-[calc(100vh-4rem)] md:h-screen snap-y snap-mandatory overflow-y-scroll overflow-x-hidden no-scrollbar"
+      className="h-full snap-y snap-mandatory overflow-y-scroll overflow-x-hidden no-scrollbar"
     >
       {shorts.map((short) => (
         <ShortItem
