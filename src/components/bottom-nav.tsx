@@ -15,7 +15,7 @@ export default function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="absolute bottom-0 left-0 right-0 h-14 bg-background/80 backdrop-blur-sm border-t border-border/50 z-40">
+    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-sm h-14 bg-background/80 backdrop-blur-sm border-t border-border/50 z-50">
       <div className="flex justify-around items-center h-full">
         {navItems.map((item) => {
           const isActive =
