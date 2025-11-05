@@ -10,15 +10,16 @@ import { AnimatePresence } from 'framer-motion';
 
 function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const showBottomNav = !pathname.includes('/episode/');
   
   return (
-    <>
+    <div className="relative flex flex-col h-full">
       <Header />
       <main className="flex-1 overflow-y-auto pt-14 pb-14">
         {children}
       </main>
-      <BottomNav />
-    </>
+      {showBottomNav && <BottomNav />}
+    </div>
   );
 }
 
@@ -44,7 +45,7 @@ export default function AppProvider({ children }: { children: React.ReactNode })
     return <div className="w-full h-screen bg-background" />;
   }
   
-  const isEpisodePage = pathname.includes('/episode/');
+  const isPlayerPage = pathname.includes('/episode/') || pathname.includes('/shorts');
 
   return (
     <>
@@ -53,9 +54,9 @@ export default function AppProvider({ children }: { children: React.ReactNode })
       </AnimatePresence>
       
       {!showCover && (
-        <div className="flex flex-col h-screen">
-            {isEpisodePage ? (
-                 <main className="flex-1 h-full overflow-y-auto">{children}</main>
+        <div className="h-full w-full">
+            {isPlayerPage ? (
+                 <main className="h-full">{children}</main>
             ) : (
                 <AppLayout>{children}</AppLayout>
             )}

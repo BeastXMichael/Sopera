@@ -38,10 +38,8 @@ export default function RootLayout({
           inter.variable
         )}
       >
-        <div className="flex justify-center items-center">
-            <div className="relative w-full max-w-sm h-screen bg-background shadow-2xl overflow-hidden">
-                <AppProvider>{children}</AppProvider>
-            </div>
+        <div className="relative w-full h-screen mx-auto">
+          <AppProvider>{children}</AppProvider>
         </div>
         <Toaster />
       </body>
