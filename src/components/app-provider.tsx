@@ -5,6 +5,7 @@ import CoverScreen from './cover-screen';
 import Header from './header';
 import BottomNav from './bottom-nav';
 import { usePathname } from 'next/navigation';
+import { AnimatePresence } from 'framer-motion';
 
 export default function AppProvider({ children }: { children: React.ReactNode }) {
   const [showCover, setShowCover] = useState(true);
@@ -37,23 +38,25 @@ export default function AppProvider({ children }: { children: React.ReactNode })
     );
   }
 
-  if (showCover) {
-    return <CoverScreen onEnter={handleEnter} />;
-  }
-  
-  if (isPlayerPage) {
-    return (
-      <div className="flex flex-col h-screen">
-        <main className="flex-1 overflow-y-auto">{children}</main>
-      </div>
-    );
-  }
-
   return (
-    <div className="flex flex-col h-screen">
-      <Header />
-      <main className="flex-1 pt-24 overflow-y-auto pb-16">{children}</main>
-      <BottomNav />
-    </div>
+    <>
+      <AnimatePresence>
+        {showCover && <CoverScreen onEnter={handleEnter} />}
+      </AnimatePresence>
+      
+      {!showCover && (
+        <div className="flex flex-col h-screen">
+          {isPlayerPage ? (
+            <main className="flex-1 overflow-y-auto">{children}</main>
+          ) : (
+            <>
+              <Header />
+              <main className="flex-1 pt-24 overflow-y-auto pb-16">{children}</main>
+              <BottomNav />
+            </>
+          )}
+        </div>
+      )}
+    </>
   );
 }
