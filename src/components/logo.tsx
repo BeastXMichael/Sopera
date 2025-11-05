@@ -9,11 +9,12 @@ const Logo = React.forwardRef<
   return (
     <Image
       ref={ref}
-      src="https://i.freeimage.host/2024/07/28/KZcUMUN.png"
+      src="/logo.png"
       alt="Sopera Logo"
       width={120}
       height={30}
       className={cn('w-auto h-8', className)}
+      unoptimized
       {...props}
     />
   );
