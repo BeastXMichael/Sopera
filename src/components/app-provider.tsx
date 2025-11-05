@@ -9,7 +9,7 @@ import { AnimatePresence } from 'framer-motion';
 
 function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isPlayerPage = pathname.includes('/episode/');
+  const isPlayerPage = pathname.includes('/episode/') || pathname.includes('/shorts');
 
   if (isPlayerPage) {
     return <main className="flex-1 h-full overflow-y-auto">{children}</main>;
@@ -18,7 +18,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Header />
-      <main className="flex-1 pt-24 overflow-y-auto pb-16">{children}</main>
+      <main className="flex-1 pt-16 overflow-y-auto pb-14">{children}</main>
       <BottomNav />
     </>
   );
@@ -27,6 +27,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
 export default function AppProvider({ children }: { children: React.ReactNode }) {
   const [showCover, setShowCover] = useState(true);
   const [isMounted, setIsMounted] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     setIsMounted(true);
@@ -44,6 +45,8 @@ export default function AppProvider({ children }: { children: React.ReactNode })
   if (!isMounted) {
     return <div className="w-full h-screen bg-background" />;
   }
+  
+  const isShortsOrEpisode = pathname.includes('/shorts') || pathname.includes('/episode/');
 
   return (
     <>
@@ -53,7 +56,11 @@ export default function AppProvider({ children }: { children: React.ReactNode })
       
       {!showCover && (
         <div className="flex flex-col h-screen">
-          <AppLayout>{children}</AppLayout>
+            {isShortsOrEpisode ? (
+                 <main className="flex-1 h-full overflow-y-auto">{children}</main>
+            ) : (
+                <AppLayout>{children}</AppLayout>
+            )}
         </div>
       )}
     </>

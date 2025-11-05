@@ -15,7 +15,7 @@ export default function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="absolute bottom-0 left-0 right-0 h-16 bg-background/80 backdrop-blur-sm border-t border-border/50 z-40">
+    <nav className="absolute bottom-0 left-0 right-0 h-14 bg-background/80 backdrop-blur-sm border-t border-border/50 z-40">
       <div className="flex justify-around items-center h-full">
         {navItems.map((item) => {
           const isActive =
@@ -32,7 +32,7 @@ export default function BottomNav() {
               )}
             >
               <item.icon
-                className="h-6 w-6"
+                className="h-5 w-5"
                 strokeWidth={isActive ? 2.5 : 2}
               />
               <span className="text-xs font-medium">{item.label}</span>
