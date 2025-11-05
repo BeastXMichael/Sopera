@@ -3,6 +3,17 @@ import placeholderData from './placeholder-images.json';
 
 const { placeholderImages } = placeholderData;
 
+export type Comment = {
+  id: number;
+  user: {
+    name: string;
+    avatarImageId: string;
+  };
+  text: string;
+  timestamp: string;
+};
+
+
 export type Movie = {
   id: number;
   title: string;
@@ -12,6 +23,7 @@ export type Movie = {
   genre: string;
   year: number;
   duration: string;
+  comments: Comment[];
 };
 
 export type User = {
@@ -40,6 +52,10 @@ export const movies: Movie[] = [
     genre: 'Romantis',
     year: 2024,
     duration: '1j 55m',
+    comments: [
+      { id: 1, user: { name: "Rina", avatarImageId: "avatar-default" }, text: "Baper banget nontonnya!", timestamp: "2 jam lalu"},
+      { id: 2, user: { name: "Joko", avatarImageId: "avatar-default" }, text: "Endingnya aaaaa!", timestamp: "3 jam lalu"},
+    ]
   },
   {
     id: 2,
@@ -50,6 +66,7 @@ export const movies: Movie[] = [
     genre: 'Drama',
     year: 2022,
     duration: '1j 30m',
+    comments: []
   },
   {
     id: 3,
@@ -60,6 +77,7 @@ export const movies: Movie[] = [
     genre: 'Slice of Life',
     year: 2023,
     duration: '2j 10m',
+    comments: []
   },
   {
     id: 4,
@@ -70,6 +88,7 @@ export const movies: Movie[] = [
     genre: 'Horor',
     year: 2021,
     duration: '1j 45m',
+    comments: []
   },
   {
     id: 5,
@@ -80,6 +99,7 @@ export const movies: Movie[] = [
     genre: 'Slice of Life',
     year: 2024,
     duration: '1j 40m',
+    comments: []
   },
   {
     id: 6,
@@ -90,6 +110,7 @@ export const movies: Movie[] = [
     genre: 'Drama',
     year: 2023,
     duration: '2j 05m',
+    comments: []
   },
   {
     id: 7,
@@ -100,6 +121,7 @@ export const movies: Movie[] = [
     genre: 'Drama',
     year: 2022,
     duration: '1j 50m',
+    comments: []
   },
   {
     id: 8,
@@ -110,6 +132,7 @@ export const movies: Movie[] = [
     genre: 'Romantis',
     year: 2021,
     duration: '1j 35m',
+    comments: []
   },
   {
     id: 9,
@@ -120,6 +143,7 @@ export const movies: Movie[] = [
     genre: 'Horor',
     year: 2024,
     duration: '1j 28m',
+    comments: []
   },
   {
     id: 10,
@@ -130,6 +154,7 @@ export const movies: Movie[] = [
     genre: 'Slice of Life',
     year: 2022,
     duration: '2j 15m',
+    comments: []
   },
   {
     id: 11,
@@ -140,6 +165,7 @@ export const movies: Movie[] = [
     genre: 'Romantis',
     year: 2023,
     duration: '1j 48m',
+    comments: []
   },
 ];
 
