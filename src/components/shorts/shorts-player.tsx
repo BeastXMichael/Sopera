@@ -134,7 +134,7 @@ export function ShortsPlayer({
   short,
   isActive,
 }: {
-  short: Movie & { videoUrl: string };
+  short: Movie & { videoUrl: string; movieId: number; };
   isActive: boolean;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -233,7 +233,7 @@ export function ShortsPlayer({
       <div className="absolute bottom-16 left-0 right-0 px-4 text-white z-10">
           <div className="flex justify-between items-end">
               <div className="max-w-[70%] space-y-2">
-                 <Link href={`/movie/${short.id}`}>
+                 <Link href={`/movie/${short.movieId}`}>
                     <h3 className="font-semibold hover:underline">{short.title}</h3>
                   </Link>
                   <p className="text-xs text-white/80 line-clamp-2">

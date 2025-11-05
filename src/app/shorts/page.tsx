@@ -15,7 +15,8 @@ export default function ShortsPage() {
     
     return {
       ...originalMovie,
-      id: (originalMovie.id * 1000) + i, // Create a unique ID
+      id: (originalMovie.id * 1000) + i, // Create a unique ID for the short item
+      movieId: originalMovie.id, // Keep the original movie ID
       videoUrl: `/video${videoIndex}.MP4`,
     };
   });
@@ -52,7 +53,7 @@ function ShortItem({
   isActive,
   setActiveShortId,
 }: {
-  short: Movie & { id: number; videoUrl: string };
+  short: Movie & { id: number; videoUrl: string; movieId: number };
   isActive: boolean;
   setActiveShortId: (id: number) => void;
 }) {
