@@ -112,7 +112,7 @@ export default function CoverScreen({ onEnter }: CoverScreenProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <Logo className="h-24 w-auto mb-6" />
+          <Logo className="h-auto w-11/12 mb-6" />
           <p className="text-lg md:text-xl text-white/70 font-medium italic mb-12 max-w-xs">
             "Binge-worthy vertical dramas, made for Indonesian"
           </p>
