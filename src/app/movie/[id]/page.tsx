@@ -1,14 +1,17 @@
+'use client';
+
 import { movies } from '@/lib/data';
 import { getImageUrl } from '@/lib/utils';
-import { notFound } from 'next/navigation';
+import { notFound, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ChevronRight, Play } from 'lucide-react';
+import { ArrowLeft, ChevronRight, Play } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 export default function MovieDetailPage({ params }: { params: { id: string } }) {
+  const router = useRouter();
   const movie = movies.find((m) => m.id === Number(params.id));
 
   if (!movie) {
@@ -21,6 +24,11 @@ export default function MovieDetailPage({ params }: { params: { id: string } }) 
   return (
     <div className="flex flex-col h-full">
       <div className="relative h-64 w-full">
+        <div className="absolute top-4 left-4 z-20">
+            <Button variant="ghost" size="icon" onClick={() => router.back()} className="bg-black/30 hover:bg-black/50 text-white rounded-full">
+                <ArrowLeft className="h-6 w-6" />
+            </Button>
+        </div>
         <Image
           src={poster.src}
           alt={movie.title}
