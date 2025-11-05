@@ -21,7 +21,7 @@ export default function CoverScreen({ onEnter }: CoverScreenProps) {
       <div className="relative flex flex-col items-center justify-center text-center p-8 overflow-hidden h-full w-full">
         <div className="absolute inset-0 bg-primary opacity-10 dark:opacity-20"></div>
         <div className="z-10 flex flex-col items-center">
-          <Logo className="text-6xl md:text-8xl mb-4" />
+          <Logo className="h-20 w-auto mb-4" />
           <p className="text-lg md:text-xl text-muted-foreground font-medium mb-12">
             Streaming. Cerita. Emosi.
           </p>
