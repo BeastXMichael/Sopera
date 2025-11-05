@@ -14,12 +14,12 @@ export default function ShortsPage() {
     if (shorts.length > 0) {
       setActiveShortId(shorts[0].id);
     }
-  }, [shorts]);
+  }, []);
 
   return (
     <div
       ref={containerRef}
-      className="h-[calc(100vh-4rem)] md:h-[calc(100vh-5rem)] snap-y snap-mandatory overflow-y-scroll overflow-x-hidden"
+      className="h-[calc(100vh-4rem)] md:h-screen snap-y snap-mandatory overflow-y-scroll overflow-x-hidden no-scrollbar"
     >
       {shorts.map((short) => (
         <ShortItem

@@ -33,11 +33,15 @@ export default function RootLayout({
       </head>
       <body
         className={cn(
-          'min-h-screen bg-background font-body antialiased',
+          'min-h-screen bg-black font-body antialiased',
           inter.variable
         )}
       >
-        <AppProvider>{children}</AppProvider>
+        <div className="flex justify-center items-center">
+            <div className="relative w-full max-w-sm h-screen bg-background shadow-2xl overflow-hidden">
+                <AppProvider>{children}</AppProvider>
+            </div>
+        </div>
         <Toaster />
       </body>
     </html>

@@ -44,7 +44,7 @@ export function MovieCard({ movie, isActive }: MovieCardProps) {
   }, [isActive]);
 
   return (
-    <div className="aspect-[2/3] w-full relative rounded-lg overflow-hidden shadow-lg group transition-all duration-300 ease-in-out transform hover:scale-105">
+    <div className="aspect-[9/16] w-full relative rounded-lg overflow-hidden shadow-lg group transition-all duration-300 ease-in-out transform hover:scale-105">
       <Image
         src={poster.src}
         alt={movie.title}

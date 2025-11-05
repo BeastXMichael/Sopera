@@ -44,20 +44,18 @@ export function MovieRow({ title, movies }: MovieRowProps) {
 
   return (
     <div className="w-full">
-      <h2 className="text-2xl font-bold mb-4">{title}</h2>
+      <h2 className="text-xl font-bold mb-3 px-4">{title}</h2>
       <Carousel setApi={setApi} opts={{ align: 'start', loop: true }}>
-        <CarouselContent className="-ml-4">
+        <CarouselContent className="-ml-2">
           {movies.map((movie, index) => (
             <CarouselItem
               key={movie.id}
-              className="pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6"
+              className="pl-4 basis-1/3"
             >
               <MovieCard movie={movie} isActive={index === selectedIndex} />
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="hidden md:flex" />
-        <CarouselNext className="hidden md:flex" />
       </Carousel>
     </div>
   );

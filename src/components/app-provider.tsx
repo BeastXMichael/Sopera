@@ -23,7 +23,11 @@ export default function AppProvider({ children }: { children: React.ReactNode })
   };
 
   if (!isMounted) {
-    return null; // Or a loading spinner
+    return (
+      <div className="flex justify-center items-center min-h-screen bg-black">
+        <div className="w-full max-w-sm h-screen bg-background" />
+      </div>
+    );
   }
 
   if (showCover) {
@@ -31,9 +35,9 @@ export default function AppProvider({ children }: { children: React.ReactNode })
   }
 
   return (
-    <div className="relative flex flex-col min-h-screen">
+    <div className="flex flex-col h-screen">
       <Header />
-      <main className="flex-1 pt-16 md:pt-20">{children}</main>
+      <main className="flex-1 pt-16 md:pt-20 overflow-y-auto">{children}</main>
       <BottomNav />
     </div>
   );
