@@ -10,17 +10,12 @@ import { AnimatePresence } from 'framer-motion';
 
 function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isEpisodePage = pathname.includes('/episode/');
   const isShortsPage = pathname.includes('/shorts');
-
-  if (isEpisodePage) {
-    return <main className="flex-1 h-full overflow-y-auto">{children}</main>;
-  }
 
   return (
     <>
       {!isShortsPage && <Header />}
-      <main className={`flex-1 overflow-y-auto ${!isShortsPage ? 'pt-16 pb-14' : 'pb-14'}`}>
+      <main className={`flex-1 overflow-y-auto ${!isShortsPage ? 'pt-14 pb-14' : 'pb-14'}`}>
         {children}
       </main>
       <BottomNav />
