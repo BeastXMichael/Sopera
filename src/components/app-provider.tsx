@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -9,16 +10,19 @@ import { AnimatePresence } from 'framer-motion';
 
 function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isPlayerPage = pathname.includes('/episode/') || pathname.includes('/shorts');
+  const isEpisodePage = pathname.includes('/episode/');
+  const isShortsPage = pathname.includes('/shorts');
 
-  if (isPlayerPage) {
+  if (isEpisodePage) {
     return <main className="flex-1 h-full overflow-y-auto">{children}</main>;
   }
 
   return (
     <>
-      <Header />
-      <main className="flex-1 pt-16 overflow-y-auto pb-14">{children}</main>
+      {!isShortsPage && <Header />}
+      <main className={`flex-1 overflow-y-auto ${!isShortsPage ? 'pt-16 pb-14' : 'pb-14'}`}>
+        {children}
+      </main>
       <BottomNav />
     </>
   );
@@ -46,7 +50,7 @@ export default function AppProvider({ children }: { children: React.ReactNode })
     return <div className="w-full h-screen bg-background" />;
   }
   
-  const isShortsOrEpisode = pathname.includes('/shorts') || pathname.includes('/episode/');
+  const isEpisodePage = pathname.includes('/episode/');
 
   return (
     <>
@@ -56,7 +60,7 @@ export default function AppProvider({ children }: { children: React.ReactNode })
       
       {!showCover && (
         <div className="flex flex-col h-screen">
-            {isShortsOrEpisode ? (
+            {isEpisodePage ? (
                  <main className="flex-1 h-full overflow-y-auto">{children}</main>
             ) : (
                 <AppLayout>{children}</AppLayout>
