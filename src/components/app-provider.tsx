@@ -4,10 +4,12 @@ import React, { useState, useEffect } from 'react';
 import CoverScreen from './cover-screen';
 import Header from './header';
 import BottomNav from './bottom-nav';
+import { usePathname } from 'next/navigation';
 
 export default function AppProvider({ children }: { children: React.ReactNode }) {
   const [showCover, setShowCover] = useState(true);
   const [isMounted, setIsMounted] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     setIsMounted(true);
@@ -22,6 +24,8 @@ export default function AppProvider({ children }: { children: React.ReactNode })
     setShowCover(false);
   };
 
+  const isPlayerPage = pathname.includes('/episode/');
+
   if (!isMounted) {
     return (
       <div className="flex justify-center items-center min-h-screen bg-black">
@@ -32,6 +36,10 @@ export default function AppProvider({ children }: { children: React.ReactNode })
 
   if (showCover) {
     return <CoverScreen onEnter={handleEnter} />;
+  }
+  
+  if (isPlayerPage) {
+    return <main>{children}</main>;
   }
 
   return (

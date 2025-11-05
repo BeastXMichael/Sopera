@@ -26,8 +26,7 @@ export default function SearchPage({ searchParams }: SearchPageProps) {
       {results.length > 0 ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
           {results.map((movie) => (
-            // isActive is false because we don't want video playback on the search grid
-            <MovieCard key={movie.id} movie={movie} isActive={false} />
+            <MovieCard key={movie.id} movie={movie} />
           ))}
         </div>
       ) : (
