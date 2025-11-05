@@ -12,24 +12,24 @@ import { useRouter } from 'next/navigation';
 
 const faqItems = [
     {
-        question: "Bagaimana cara mengubah paket langganan saya?",
-        answer: "Anda dapat mengubah paket langganan Anda kapan saja melalui halaman 'Akun' > 'Langganan'. Pilih paket yang Anda inginkan dan ikuti langkah-langkahnya."
+        question: "How do I change my subscription plan?",
+        answer: "You can change your subscription plan at any time through the 'Account' > 'Subscription' page. Select the plan you want and follow the steps."
     },
     {
-        question: "Apakah saya bisa menonton di beberapa perangkat?",
-        answer: "Ya, dengan paket Premium, Anda dapat menonton di hingga 3 perangkat secara bersamaan. Paket Gratis terbatas pada 1 perangkat."
+        question: "Can I watch on multiple devices?",
+        answer: "Yes, with the Premium plan, you can watch on up to 3 devices simultaneously. The Free plan is limited to 1 device."
     },
     {
-        question: "Bagaimana cara mengunduh film untuk ditonton offline?",
-        answer: "Fitur unduh saat ini hanya tersedia untuk pelanggan Premium. Cari ikon unduh di halaman detail film atau episode untuk menyimpannya ke perangkat Anda."
+        question: "How do I download movies to watch offline?",
+        answer: "The download feature is currently only available for Premium subscribers. Look for the download icon on the movie or episode detail page to save it to your device."
     },
     {
-        question: "Saya lupa kata sandi saya, apa yang harus saya lakukan?",
-        answer: "Pada halaman login, klik tautan 'Lupa Kata Sandi'. Kami akan mengirimkan email berisi instruksi untuk mengatur ulang kata sandi Anda."
+        question: "I forgot my password, what should I do?",
+        answer: "On the login page, click the 'Forgot Password' link. We will send you an email with instructions to reset your password."
     },
     {
-        question: "Bagaimana cara membatalkan langganan saya?",
-        answer: "Kami sedih melihat Anda pergi! Anda dapat membatalkan langganan melalui halaman 'Akun' > 'Pembayaran'. Langganan Anda akan tetap aktif hingga akhir siklus penagihan saat ini."
+        question: "How do I cancel my subscription?",
+        answer: "We're sad to see you go! You can cancel your subscription through the 'Account' > 'Payment' page. Your subscription will remain active until the end of the current billing cycle."
     }
 ];
 
@@ -47,12 +47,12 @@ export default function HelpPage() {
         >
           <ArrowLeft className="h-6 w-6" />
         </Button>
-        <h1 className="text-2xl font-bold text-center">Bantuan & Dukungan</h1>
+        <h1 className="text-2xl font-bold text-center">Help & Support</h1>
       </div>
 
       <div className="space-y-8">
         <div>
-          <h2 className="text-lg font-semibold mb-4">Pertanyaan Umum (FAQ)</h2>
+          <h2 className="text-lg font-semibold mb-4">Frequently Asked Questions (FAQ)</h2>
           <Accordion type="single" collapsible className="w-full">
             {faqItems.map((item, index) => (
                 <AccordionItem value={`item-${index}`} key={index}>
@@ -64,16 +64,16 @@ export default function HelpPage() {
         </div>
 
         <div>
-            <h2 className="text-lg font-semibold mb-4">Hubungi Kami</h2>
+            <h2 className="text-lg font-semibold mb-4">Contact Us</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Button variant="outline" className="h-auto py-4 flex flex-col gap-2">
                     <LifeBuoy className="w-8 h-8 text-primary" />
                     <span className="font-semibold">Live Chat</span>
-                    <span className="text-xs text-muted-foreground">Bicara dengan tim kami</span>
+                    <span className="text-xs text-muted-foreground">Talk to our team</span>
                 </Button>
                 <Button variant="outline" className="h-auto py-4 flex flex-col gap-2">
                     <Mail className="w-8 h-8 text-primary" />
-                    <span className="font-semibold">Email Dukungan</span>
+                    <span className="font-semibold">Support Email</span>
                     <span className="text-xs text-muted-foreground">support@sopera.id</span>
                 </Button>
             </div>

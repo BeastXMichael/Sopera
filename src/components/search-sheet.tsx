@@ -42,10 +42,10 @@ export function SearchSheet({ open, onOpenChange }: SearchSheetProps) {
               <Input
                 name="search"
                 autoFocus
-                placeholder="Cari film, genre, tahun..."
+                placeholder="Search movies, genres, years..."
                 className="h-auto border-0 bg-transparent text-base focus-visible:ring-0 focus-visible:ring-offset-0"
               />
-               <button type="button" onClick={() => onOpenChange(false)} className="text-sm font-medium text-primary">Batal</button>
+               <button type="button" onClick={() => onOpenChange(false)} className="text-sm font-medium text-primary">Cancel</button>
             </form>
         </div>
       </SheetContent>

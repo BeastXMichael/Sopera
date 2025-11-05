@@ -15,12 +15,12 @@ export default function SearchPage({ searchParams }: SearchPageProps) {
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <h1 className="text-3xl font-bold mb-2">
-        Hasil Pencarian
+        Search Results
       </h1>
       <p className="text-muted-foreground mb-8">
         {results.length > 0
-          ? `Menampilkan ${results.length} hasil untuk "${query}"`
-          : `Tidak ada hasil untuk "${query}"`}
+          ? `Showing ${results.length} results for "${query}"`
+          : `No results for "${query}"`}
       </p>
 
       {results.length > 0 ? (
@@ -31,8 +31,8 @@ export default function SearchPage({ searchParams }: SearchPageProps) {
         </div>
       ) : (
         <div className="text-center py-20">
-          <p className="text-lg font-medium">Coba cari kata kunci lain</p>
-          <p className="text-muted-foreground">Saran: "Romantis", "Horor", "2023"</p>
+          <p className="text-lg font-medium">Try searching for another keyword</p>
+          <p className="text-muted-foreground">Suggestions: "Romance", "Horror", "2023"</p>
         </div>
       )}
     </div>

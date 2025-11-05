@@ -40,11 +40,11 @@ function CommentSheet({
       const newCommentObj: Comment = {
         id: Date.now(),
         user: {
-          name: 'Akun Saya',
+          name: 'My Account',
           avatarImageId: 'avatar-default',
         },
         text: newComment.trim(),
-        timestamp: 'Baru saja',
+        timestamp: 'Just now',
       };
       setComments([newCommentObj, ...comments]);
       setNewComment('');
@@ -62,7 +62,7 @@ function CommentSheet({
           className="absolute bottom-0 left-0 right-0 h-[50vh] bg-background rounded-t-2xl z-20 flex flex-col p-4 border-t"
         >
           <div className="flex justify-center items-center relative mb-4">
-             <h2 className="font-semibold">{comments.length} Komentar</h2>
+             <h2 className="font-semibold">{comments.length} Comments</h2>
             <Button variant="ghost" size="icon" className="absolute right-0 top-1/2 -translate-y-1/2" onClick={onClose}>
                 <X className="h-5 w-5" />
             </Button>
@@ -113,7 +113,7 @@ function CommentSheet({
                 <AvatarFallback>A</AvatarFallback>
               </Avatar>
               <Input
-                placeholder="Tambahkan komentar..."
+                placeholder="Add a comment..."
                 value={newComment}
                 onChange={(e) => setNewComment(e.target.value)}
                 className="flex-1"
@@ -191,8 +191,8 @@ export function ShortsPlayer({
     } else {
       navigator.clipboard.writeText(window.location.href);
       toast({
-        title: 'Tautan Disalin',
-        description: 'Tautan video telah disalin ke clipboard.',
+        title: 'Link Copied',
+        description: 'The video link has been copied to your clipboard.',
       });
     }
   };
@@ -229,44 +229,47 @@ export function ShortsPlayer({
         </Button>
       </div>
       
-      <div className="absolute bottom-16 left-4 right-4 text-white z-10">
-         <Link href={`/movie/${short.id}`}>
-            <h3 className="font-semibold hover:underline">{short.title}</h3>
-          </Link>
-          <p className="text-xs text-white/80 line-clamp-2">
-            {short.description}
-          </p>
-      </div>
-
-      <div className="absolute bottom-28 right-4 flex flex-col items-center gap-4 z-10">
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={handleLike}
-          className="text-white h-12 w-12 flex-col gap-1"
-        >
-          <Heart
-            className={cn('h-7 w-7', isLiked && 'fill-red-500 text-red-500')}
-          />
-          <span className="text-xs">{formatCount(likeCount)}</span>
-        </Button>
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => setIsCommentOpen(true)}
-          className="text-white h-12 w-12 flex-col gap-1"
-        >
-          <MessageCircle className="h-7 w-7" />
-          <span className="text-xs">1.2k</span>
-        </Button>
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={handleShare}
-          className="text-white h-12 w-12"
-        >
-          <Send className="h-7 w-7" />
-        </Button>
+      <div className="absolute bottom-20 left-4 right-4 text-white z-10">
+        <div className="flex justify-between items-end">
+            <div className="max-w-[70%]">
+                 <Link href={`/movie/${short.id}`}>
+                    <h3 className="font-semibold hover:underline">{short.title}</h3>
+                  </Link>
+                  <p className="text-xs text-white/80 line-clamp-2">
+                    {short.description}
+                  </p>
+            </div>
+            <div className="flex flex-col items-center gap-4">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={handleLike}
+                  className="text-white h-12 w-12 flex-col gap-1"
+                >
+                  <Heart
+                    className={cn('h-7 w-7', isLiked && 'fill-red-500 text-red-500')}
+                  />
+                  <span className="text-xs">{formatCount(likeCount)}</span>
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setIsCommentOpen(true)}
+                  className="text-white h-12 w-12 flex-col gap-1"
+                >
+                  <MessageCircle className="h-7 w-7" />
+                  <span className="text-xs">1.2k</span>
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={handleShare}
+                  className="text-white h-12 w-12"
+                >
+                  <Send className="h-7 w-7" />
+                </Button>
+              </div>
+        </div>
       </div>
 
       <div className="absolute top-4 right-4 z-10">

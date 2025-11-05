@@ -51,13 +51,13 @@ export default function MovieDetailPage({ params }: { params: { id: string } }) 
         
         <Link href={`/movie/${movie.id}/episode/1`}>
             <Button className="w-full" size="lg">
-                <Play className="mr-2 h-5 w-5 fill-current" /> Putar Episode 1
+                <Play className="mr-2 h-5 w-5 fill-current" /> Play Episode 1
             </Button>
         </Link>
       </div>
 
        <div className="flex-shrink-0 px-4 pb-4">
-        <h2 className="text-lg font-bold mb-3">Episode</h2>
+        <h2 className="text-lg font-bold mb-3">Episodes</h2>
         <ScrollArea className="h-48 w-full rounded-md border">
            <div className="p-2">
             {episodes.map((episodeNum) => (

@@ -29,15 +29,15 @@ export function NotificationsPopover() {
               {unreadCount}
             </span>
           )}
-          <span className="sr-only">Notifikasi</span>
+          <span className="sr-only">Notifications</span>
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-80">
         <div className="grid gap-4">
           <div className="flex justify-between items-center">
-            <h4 className="font-medium leading-none">Notifikasi</h4>
+            <h4 className="font-medium leading-none">Notifications</h4>
             <Button variant="link" size="sm" className="p-0 h-auto" onClick={handleClear}>
-              Bersihkan
+              Clear
             </Button>
           </div>
           <div className="grid gap-2">
@@ -61,7 +61,7 @@ export function NotificationsPopover() {
               ))
             ) : (
               <p className="text-sm text-muted-foreground text-center py-4">
-                Belum ada notifikasi
+                No notifications yet
               </p>
             )}
           </div>

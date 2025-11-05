@@ -23,16 +23,16 @@ export default function CoverScreen({ onEnter }: CoverScreenProps) {
         <div className="z-10 flex flex-col items-center">
           <Logo className="h-20 w-auto mb-4" />
           <p className="text-lg md:text-xl text-muted-foreground font-medium mb-12">
-            Streaming. Cerita. Emosi.
+            Stream. Story. Emotion.
           </p>
           <Button
             onClick={onEnter}
             size="lg"
             variant="premium"
             className="rounded-full shadow-lg"
-            aria-label="Masuk ke aplikasi"
+            aria-label="Enter the app"
           >
-            Ketuk untuk masuk
+            Tap to enter
           </Button>
         </div>
       </div>

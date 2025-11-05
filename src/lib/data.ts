@@ -39,138 +39,138 @@ export type Notification = {
   read: boolean;
 };
 
-export const genres = ['Romantis', 'Drama', 'Horor', 'Slice of Life'];
+export const genres = ['Romance', 'Drama', 'Horror', 'Slice of Life'];
 
 export const movies: Movie[] = [
   {
     id: 1,
-    title: 'Cinta di Musim Hujan',
+    title: 'Love in the Rainy Season',
     description:
-      'Kisah romantis tentang dua insan yang dipertemukan saat musim hujan. Drama romantis yang penuh dengan konflik dan perasaan mendalam.',
+      'A romantic story about two people who meet during the rainy season. A romantic drama full of conflict and deep feelings.',
     posterImageId: 'hero-cinta-musim-hujan',
     videoUrl: '/video1.MP4',
-    genre: 'Romantis',
+    genre: 'Romance',
     year: 2024,
-    duration: '1j 55m',
+    duration: '1h 55m',
     comments: [
-      { id: 1, user: { name: "Rina", avatarImageId: "avatar-default" }, text: "Baper banget nontonnya!", timestamp: "2 jam lalu"},
-      { id: 2, user: { name: "Joko", avatarImageId: "avatar-default" }, text: "Endingnya aaaaa!", timestamp: "3 jam lalu"},
+      { id: 1, user: { name: "Rina", avatarImageId: "avatar-default" }, text: "So emotional watching this!", timestamp: "2 hours ago"},
+      { id: 2, user: { name: "Joko", avatarImageId: "avatar-default" }, text: "The ending is amazing!", timestamp: "3 hours ago"},
     ]
   },
   {
     id: 2,
-    title: 'Senja di Pelabuhan',
-    description: 'Seorang pelaut tua merenungkan kehidupannya saat senja tiba di pelabuhan tua yang penuh kenangan.',
+    title: 'Sunset at the Harbor',
+    description: 'An old sailor reflects on his life as dusk falls on an old port full of memories.',
     posterImageId: 'movie-poster-1',
     videoUrl: '/video2.MP4',
     genre: 'Drama',
     year: 2022,
-    duration: '1j 30m',
+    duration: '1h 30m',
     comments: []
   },
   {
     id: 3,
-    title: 'Gema di Lembah Sunyi',
-    description: 'Petualangan seorang pendaki yang tersesat dan menemukan sebuah rahasia kuno di lembah terpencil.',
+    title: 'Echo in the Silent Valley',
+    description: 'The adventure of a lost hiker who discovers an ancient secret in a remote valley.',
     posterImageId: 'movie-poster-2',
     videoUrl: '/video3.MP4',
     genre: 'Slice of Life',
     year: 2023,
-    duration: '2j 10m',
+    duration: '2h 10m',
     comments: []
   },
   {
     id: 4,
-    title: 'Malam Terkutuk',
-    description: 'Sekelompok remaja terjebak di sebuah villa angker pada malam Jumat Kliwon. Teror tak henti-hentinya menguji keberanian mereka.',
+    title: 'Cursed Night',
+    description: 'A group of teenagers is trapped in a haunted villa on a cursed night. Non-stop terror tests their courage.',
     posterImageId: 'movie-poster-3',
     videoUrl: '/video4.MP4',
-    genre: 'Horor',
+    genre: 'Horror',
     year: 2021,
-    duration: '1j 45m',
+    duration: '1h 45m',
     comments: []
   },
   {
     id: 5,
-    title: 'Secangkir Kopi Pahit',
-    description: 'Kisah pertemuan tak sengaja di sebuah kedai kopi yang mengubah pandangan hidup dua orang asing.',
+    title: 'A Cup of Bitter Coffee',
+    description: 'The story of a chance meeting in a coffee shop that changes the life perspective of two strangers.',
     posterImageId: 'movie-poster-4',
     videoUrl: '/video5.MP4',
     genre: 'Slice of Life',
     year: 2024,
-    duration: '1j 40m',
+    duration: '1h 40m',
     comments: []
   },
   {
     id: 6,
-    title: 'Bayang-Bayang Masa Lalu',
-    description: 'Seorang detektif harus menghadapi trauma masa lalunya saat menyelidiki kasus yang mirip dengan tragedi pribadinya.',
+    title: 'Shadows of the Past',
+    description: 'A detective must confront his past trauma while investigating a case similar to his personal tragedy.',
     posterImageId: 'movie-poster-5',
     videoUrl: '/video1.MP4',
     genre: 'Drama',
     year: 2023,
-    duration: '2j 05m',
+    duration: '2h 5m',
     comments: []
   },
   {
     id: 7,
-    title: 'Jejak Langkah di Pasir',
-    description: 'Sebuah drama keluarga yang mengharukan tentang pencarian seorang anak terhadap ayah yang tak pernah ia kenal.',
+    title: 'Footprints in the Sand',
+    description: 'A touching family drama about a child\'s search for a father he never knew.',
     posterImageId: 'movie-poster-6',
     videoUrl: '/video2.MP4',
     genre: 'Drama',
     year: 2022,
-    duration: '1j 50m',
+    duration: '1h 50m',
     comments: []
   },
   {
     id: 8,
-    title: 'Melodi Patah Hati',
-    description: 'Perjuangan seorang musisi jalanan untuk meraih mimpinya di tengah kerasnya kehidupan ibukota.',
+    title: 'Heartbreak Melody',
+    description: 'The struggle of a street musician to achieve his dream in the harsh life of the capital city.',
     posterImageId: 'movie-poster-7',
     videoUrl: '/video3.MP4',
-    genre: 'Romantis',
+    genre: 'Romance',
     year: 2021,
-    duration: '1j 35m',
+    duration: '1h 35m',
     comments: []
   },
   {
     id: 9,
-    title: 'Rumah Nenek',
-    description: 'Liburan sekolah berubah menjadi mimpi buruk ketika dua cucu menemukan bahwa nenek mereka menyimpan rahasia kelam.',
+    title: 'Grandma\'s House',
+    description: 'A school holiday turns into a nightmare when two grandchildren discover their grandmother is keeping a dark secret.',
     posterImageId: 'movie-poster-8',
     videoUrl: '/video4.MP4',
-    genre: 'Horor',
+    genre: 'Horror',
     year: 2024,
-    duration: '1j 28m',
+    duration: '1h 28m',
     comments: []
   },
   {
     id: 10,
-    title: 'Di Bawah Langit Jakarta',
-    description: 'Potret kehidupan berbagai lapisan masyarakat Jakarta dalam satu hari yang penuh peristiwa tak terduga.',
+    title: 'Under the Jakarta Sky',
+    description: 'A portrait of the lives of various layers of Jakarta society in one day full of unexpected events.',
     posterImageId: 'movie-poster-9',
     videoUrl: '/video5.MP4',
     genre: 'Slice of Life',
     year: 2022,
-    duration: '2j 15m',
+    duration: '2h 15m',
     comments: []
   },
   {
     id: 11,
-    title: 'Surat Untukmu',
-    description: 'Sebuah surat misterius membawa seorang wanita pada perjalanan cinta yang melintasi waktu.',
+    title: 'A Letter for You',
+    description: 'A mysterious letter leads a woman on a love journey that transcends time.',
     posterImageId: 'movie-poster-10',
     videoUrl: '/video1.MP4',
-    genre: 'Romantis',
+    genre: 'Romance',
     year: 2023,
-    duration: '1j 48m',
+    duration: '1h 48m',
     comments: []
   },
 ];
 
 export const user: User = {
-  name: 'Akun Saya',
+  name: 'My Account',
   email: 'user@sopera.id',
   avatarImageId: 'avatar-default',
 };
@@ -178,20 +178,20 @@ export const user: User = {
 export const notifications: Notification[] = [
   {
     id: 1,
-    title: 'Rekomendasi Baru!',
-    description: 'Film "Senja di Pelabuhan" telah ditambahkan ke daftar tontonan Anda.',
+    title: 'New Recommendation!',
+    description: 'The movie "Sunset at the Harbor" has been added to your watchlist.',
     read: false,
   },
   {
     id: 2,
-    title: 'Langganan Akan Berakhir',
-    description: 'Langganan premium Anda akan berakhir dalam 3 hari. Perbarui sekarang!',
+    title: 'Subscription Expiring',
+    description: 'Your premium subscription will expire in 3 days. Renew now!',
     read: false,
   },
   {
     id: 3,
-    title: 'Episode Baru Tersedia',
-    description: 'Episode 5 dari serial favoritmu sudah bisa ditonton.',
+    title: 'New Episode Available',
+    description: 'Episode 5 of your favorite series is now available to watch.',
     read: true,
   },
 ];
@@ -201,7 +201,7 @@ export function getImageById(id: string) {
 }
 
 export function getMoviesByGenre(genre: string, limit: number = movies.length) {
-  if (genre === 'Untuk Kamu') {
+  if (genre === 'For You') {
     return [...movies].sort(() => 0.5 - Math.random()).slice(0, limit);
   }
   return movies.filter(movie => movie.genre === genre).slice(0, limit);

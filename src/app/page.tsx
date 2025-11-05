@@ -9,8 +9,8 @@ export default function Home() {
 
       <div className="flex flex-col space-y-6 pb-16">
         <MovieRow
-          title="Untuk Kamu"
-          movies={getMoviesByGenre('Untuk Kamu', 8)}
+          title="For You"
+          movies={getMoviesByGenre('For You', 8)}
         />
         {genres.map((genre) => (
           <MovieRow

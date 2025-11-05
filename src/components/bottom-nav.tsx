@@ -8,7 +8,7 @@ import { usePathname } from 'next/navigation';
 const navItems = [
   { href: '/', label: 'Library', icon: Clapperboard },
   { href: '/shorts', label: 'Shorts', icon: Film },
-  { href: '/account', label: 'Akun', icon: User },
+  { href: '/account', label: 'Account', icon: User },
 ];
 
 export default function BottomNav() {

@@ -36,37 +36,37 @@ import { useToast } from '@/hooks/use-toast';
 
 const menuSections = [
   {
-    title: 'Langganan',
+    title: 'Subscription',
     items: [
       {
-        label: 'Paket Premium',
+        label: 'Premium Plan',
         icon: Star,
         href: '/account/premium',
-        badge: 'Aktif',
+        badge: 'Active',
       },
     ],
   },
   {
-    title: 'Pengaturan',
+    title: 'Settings',
     items: [
-      { label: 'Pengaturan Umum', icon: Settings, href: '/account/settings' },
+      { label: 'General Settings', icon: Settings, href: '/account/settings' },
       {
-        label: 'Privasi & Keamanan',
+        label: 'Privacy & Security',
         icon: Shield,
         href: '/account/privacy',
       },
-      { label: 'Pembayaran', icon: CreditCard, href: '/account/payment' },
-      { label: 'Tentang Aplikasi', icon: Info, href: '/account/about' },
+      { label: 'Payment', icon: CreditCard, href: '/account/payment' },
+      { label: 'About App', icon: Info, href: '/account/about' },
       {
-        label: 'Bantuan & Dukungan',
+        label: 'Help & Support',
         icon: HelpCircle,
         href: '/account/help',
       },
     ],
   },
   {
-    title: 'Lainnya',
-    items: [{ label: 'Keluar', icon: LogOut, href: '#logout' }],
+    title: 'Other',
+    items: [{ label: 'Logout', icon: LogOut, href: '#logout' }],
   },
 ];
 
@@ -109,8 +109,8 @@ export default function AccountPage() {
   const handleLogoutConfirm = () => {
     setShowLogoutDialog(false);
     toast({
-      title: 'Anda Telah Keluar',
-      description: 'Sampai jumpa lagi!',
+      title: 'You Have Logged Out',
+      description: 'See you again!',
     });
     // Here you would typically redirect to a login page
     // For now, we'll just go to the homepage
@@ -135,7 +135,7 @@ export default function AccountPage() {
               <Link href="/account/edit">
                 <Button variant="ghost" size="icon" className="h-8 w-8">
                   <Pen className="h-4 w-4" />
-                  <span className="sr-only">Ubah profil</span>
+                  <span className="sr-only">Edit profile</span>
                 </Button>
               </Link>
             </div>
@@ -168,15 +168,15 @@ export default function AccountPage() {
       <AlertDialog open={showLogoutDialog} onOpenChange={setShowLogoutDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Apakah Anda yakin ingin keluar?</AlertDialogTitle>
+            <AlertDialogTitle>Are you sure you want to log out?</AlertDialogTitle>
             <AlertDialogDescription>
-              Anda akan perlu masuk kembali untuk mengakses konten dan preferensi Anda.
+              You will need to log in again to access your content and preferences.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Batal</AlertDialogCancel>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction onClick={handleLogoutConfirm}>
-              Keluar
+              Logout
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

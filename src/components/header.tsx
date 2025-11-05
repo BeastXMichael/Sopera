@@ -13,7 +13,7 @@ import { NotificationsPopover } from './notifications-popover';
 const navItems = [
   { href: '/', label: 'Library', icon: Clapperboard },
   { href: '/shorts', label: 'Shorts', icon: Film },
-  { href: '/account', label: 'Akun', icon: User },
+  { href: '/account', label: 'Account', icon: User },
 ];
 
 export default function Header() {
@@ -38,7 +38,7 @@ export default function Header() {
                 onClick={() => setIsSearchOpen(true)}
               >
                 <Search className="h-5 w-5" />
-                <span className="sr-only">Cari</span>
+                <span className="sr-only">Search</span>
               </Button>
               <NotificationsPopover />
             </div>

@@ -7,12 +7,12 @@ import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 
 const features = [
-    { name: 'Nonton Konten', free: 'Terbatas', premium: 'Semua Konten Eksklusif', icon: true },
-    { name: 'Episode per Hari', free: '5 Episode', premium: 'Tanpa Batas', icon: true },
-    { name: 'Bebas Iklan', free: false, premium: true, icon: false },
-    { name: 'Lencana Premium', free: false, premium: true, icon: false },
-    { name: 'Kualitas Video', free: 'Standar (480p)', premium: 'Full HD (1080p)', icon: true },
-    { name: 'Dukungan Prioritas', free: false, premium: true, icon: false },
+    { name: 'Watch Content', free: 'Limited', premium: 'All Exclusive Content' },
+    { name: 'Ads', free: 'With Ads', premium: 'Ad-Free' },
+    { name: 'Episodes per Day', free: 'Limited', premium: 'Unlimited' },
+    { name: 'Premium Badge', free: false, premium: true },
+    { name: 'Video Quality', free: 'Standard (480p)', premium: 'Full HD (1080p)' },
+    { name: 'Priority Support', free: false, premium: true },
 ];
 
 export default function PremiumPage() {
@@ -20,21 +20,21 @@ export default function PremiumPage() {
 
   const plans = [
     {
-      name: 'Gratis',
-      price: 'Rp 0',
-      description: 'Coba Sopera dengan batasan fitur.',
+      name: 'Free',
+      price: '$0',
+      description: 'Try Sopera with limited features.',
       isCurrent: true,
       isPremium: false,
-      cta: 'Paket Anda Saat Ini'
+      cta: 'Your Current Plan'
     },
     {
       name: 'Premium',
-      price: 'Rp 19.000',
-      priceDetail: '/ bulan',
-      description: 'Nikmati semua fitur terbaik Sopera.',
+      price: '$1.2',
+      priceDetail: '/ month',
+      description: 'Enjoy all the best features of Sopera.',
       isCurrent: false,
       isPremium: true,
-      cta: 'Pilih Paket Premium'
+      cta: 'Choose Premium Plan'
     }
   ];
 
@@ -44,14 +44,14 @@ export default function PremiumPage() {
         <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
           <ArrowLeft className="h-6 w-6" />
         </Button>
-        <h1 className="text-2xl font-bold">Langganan Sopera</h1>
+        <h1 className="text-2xl font-bold">Sopera Subscription</h1>
       </div>
       
       <p className="text-center text-muted-foreground mb-8">
-        Pilih paket yang paling sesuai untuk pengalaman menonton terbaik Anda.
+        Choose the plan that best suits your viewing experience.
       </p>
 
-      <div className="grid grid-cols-1 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {plans.map((plan) => (
           <Card key={plan.name} className={cn(
             "flex flex-col",
@@ -60,7 +60,7 @@ export default function PremiumPage() {
             {plan.isPremium && (
                 <div className="absolute -top-4 right-4 bg-primary text-primary-foreground px-3 py-1 text-sm font-bold rounded-full flex items-center gap-1 shadow-md">
                     <Star className="w-4 h-4" />
-                    Paling Populer
+                    Most Popular
                 </div>
             )}
             <CardHeader className="text-center">
@@ -74,17 +74,15 @@ export default function PremiumPage() {
             <CardContent className="flex flex-col flex-grow">
                 <ul className="space-y-4 mb-8 flex-grow">
                     {features.map((feature) => {
-                        const hasFeature = plan.isPremium ? feature.premium : feature.free;
-                        const isBoolean = typeof hasFeature === 'boolean';
+                        const planFeature = plan.isPremium ? feature.premium : feature.free;
+                        const hasFeature = typeof planFeature === 'boolean' ? planFeature : true;
+                        const featureText = typeof planFeature === 'boolean' ? feature.name : planFeature;
+
                         return (
                             <li key={feature.name} className="flex items-center gap-3">
-                                {isBoolean ? (
-                                    hasFeature ? <Check className="w-5 h-5 text-green-500" /> : <X className="w-5 h-5 text-muted-foreground" />
-                                ) : (
-                                    <Check className="w-5 h-5 text-green-500" />
-                                )}
+                                {hasFeature ? <Check className="w-5 h-5 text-green-500" /> : <X className="w-5 h-5 text-muted-foreground" />}
                                 <span className="flex-grow">{feature.name}</span>
-                                <span className="text-right font-medium">{isBoolean ? '' : hasFeature}</span>
+                                <span className={cn("text-right font-medium", !hasFeature && typeof planFeature !== 'boolean' && 'text-muted-foreground' )}>{typeof planFeature !== 'boolean' ? planFeature : ''}</span>
                             </li>
                         );
                     })}

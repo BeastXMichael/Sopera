@@ -27,15 +27,15 @@ export default function EditProfilePage() {
     e.preventDefault();
     // Here you would typically handle form submission, e.g., API call
     toast({
-      title: 'Profil Diperbarui',
-      description: 'Informasi profil Anda telah berhasil disimpan.',
+      title: 'Profile Updated',
+      description: 'Your profile information has been successfully saved.',
     });
     router.push('/account');
   };
 
   return (
     <div className="container mx-auto max-w-2xl py-8">
-      <h1 className="text-3xl font-bold mb-8 text-center">Ubah Profil</h1>
+      <h1 className="text-3xl font-bold mb-8 text-center">Edit Profile</h1>
       <form onSubmit={handleSubmit} className="space-y-8">
         <div className="flex flex-col items-center space-y-4">
           <Avatar className="w-32 h-32 border-4 border-background shadow-lg">
@@ -44,7 +44,7 @@ export default function EditProfilePage() {
           </Avatar>
           <div className="text-center">
             <Label htmlFor="avatar-upload" className="text-primary cursor-pointer hover:underline">
-              Ubah Foto Profil
+              Change Profile Photo
             </Label>
             <Input
               id="avatar-upload"
@@ -53,25 +53,25 @@ export default function EditProfilePage() {
               className="hidden"
               onChange={handleAvatarChange}
             />
-             <p className="text-xs text-muted-foreground mt-1">JPG, PNG. Ukuran maks 2MB.</p>
+             <p className="text-xs text-muted-foreground mt-1">JPG, PNG. Max size 2MB.</p>
           </div>
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="username">Nama Pengguna</Label>
+          <Label htmlFor="username">Username</Label>
           <Input id="username" defaultValue={user.name} />
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="email">Alamat Email</Label>
+          <Label htmlFor="email">Email Address</Label>
           <Input id="email" type="email" defaultValue={user.email} />
         </div>
         
         <div className="flex justify-end gap-4 pt-4">
             <Button type="button" variant="outline" onClick={() => router.back()}>
-                Batal
+                Cancel
             </Button>
-            <Button type="submit">Simpan</Button>
+            <Button type="submit">Save</Button>
         </div>
       </form>
     </div>

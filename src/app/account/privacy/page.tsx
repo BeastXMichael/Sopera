@@ -19,8 +19,8 @@ export default function PrivacySettingsPage() {
 
     const handleSave = () => {
         toast({
-            title: "Pengaturan Disimpan",
-            description: "Pengaturan privasi Anda telah diperbarui."
+            title: "Settings Saved",
+            description: "Your privacy settings have been updated."
         });
         router.push('/account');
     }
@@ -31,49 +31,49 @@ export default function PrivacySettingsPage() {
             <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
                 <ArrowLeft className="h-6 w-6" />
             </Button>
-            <h1 className="text-2xl font-bold text-center">Privasi & Keamanan</h1>
+            <h1 className="text-2xl font-bold text-center">Privacy & Security</h1>
         </div>
       <Card>
           <CardHeader>
-              <CardTitle>Pengaturan Privasi Akun</CardTitle>
-              <CardDescription>Kontrol informasi yang Anda bagikan.</CardDescription>
+              <CardTitle>Account Privacy Settings</CardTitle>
+              <CardDescription>Control the information you share.</CardDescription>
           </CardHeader>
         <CardContent className="space-y-6">
           <div className="flex items-center justify-between space-x-4">
             <div className="space-y-1">
-                <Label htmlFor="private-account" className="font-medium">Akun Privat</Label>
-                <p className="text-xs text-muted-foreground">Jika diaktifkan, hanya pengikut Anda yang dapat melihat aktivitas Anda.</p>
+                <Label htmlFor="private-account" className="font-medium">Private Account</Label>
+                <p className="text-xs text-muted-foreground">If enabled, only your followers can see your activity.</p>
             </div>
             <Switch id="private-account" checked={isPrivate} onCheckedChange={setIsPrivate} />
           </div>
           <div className="flex items-center justify-between space-x-4">
             <div className="space-y-1">
-                <Label htmlFor="show-activity" className="font-medium">Tampilkan Status Aktivitas</Label>
-                <p className="text-xs text-muted-foreground">Izinkan akun yang Anda ikuti untuk melihat saat Anda aktif.</p>
+                <Label htmlFor="show-activity" className="font-medium">Show Activity Status</Label>
+                <p className="text-xs text-muted-foreground">Allow accounts you follow to see when you're active.</p>
             </div>
             <Switch id="show-activity" checked={showActivity} onCheckedChange={setShowActivity} />
           </div>
            <div className="flex items-center justify-between space-x-4">
             <div className="space-y-1">
-                <Label htmlFor="allow-dm" className="font-medium">Izinkan Pesan Langsung</Label>
-                <p className="text-xs text-muted-foreground">Kontrol siapa yang dapat mengirimi Anda pesan langsung.</p>
+                <Label htmlFor="allow-dm" className="font-medium">Allow Direct Messages</Label>
+                <p className="text-xs text-muted-foreground">Control who can send you direct messages.</p>
             </div>
             <Switch id="allow-dm" checked={allowDm} onCheckedChange={setAllowDm} />
           </div>
           <div className="flex items-center justify-between space-x-4 pt-4 border-t">
             <div className="space-y-1">
-                <Label className="font-medium">Otentikasi Dua Faktor</Label>
-                <p className="text-xs text-muted-foreground">Tambahkan lapisan keamanan ekstra pada akun Anda.</p>
+                <Label className="font-medium">Two-Factor Authentication</Label>
+                <p className="text-xs text-muted-foreground">Add an extra layer of security to your account.</p>
             </div>
-            <Button variant="outline">Aktifkan</Button>
+            <Button variant="outline">Enable</Button>
           </div>
         </CardContent>
       </Card>
       <div className="flex justify-end gap-4 mt-8">
             <Button variant="outline" onClick={() => router.back()}>
-                Batal
+                Cancel
             </Button>
-            <Button onClick={handleSave}>Simpan</Button>
+            <Button onClick={handleSave}>Save</Button>
         </div>
     </div>
   );

@@ -8,8 +8,8 @@ import AppProvider from '@/components/app-provider';
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 export const metadata: Metadata = {
-  title: 'Sopera - Streaming. Cerita. Emosi.',
-  description: 'Sopera - Platform Streaming Film Indonesia',
+  title: 'Sopera - Stream. Story. Emotion.',
+  description: 'Sopera - Indonesian Film Streaming Platform',
 };
 
 export default function RootLayout({
@@ -18,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link

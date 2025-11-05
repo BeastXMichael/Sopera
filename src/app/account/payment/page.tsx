@@ -10,9 +10,9 @@ import React from 'react';
 export default function PaymentPage() {
     const router = useRouter();
     const billingHistory = [
-        { id: 'inv-001', date: '1 Juni 2024', amount: 'Rp 19.000', plan: 'Premium Bulanan' },
-        { id: 'inv-002', date: '1 Mei 2024', amount: 'Rp 19.000', plan: 'Premium Bulanan' },
-        { id: 'inv-003', date: '1 April 2024', amount: 'Rp 19.000', plan: 'Premium Bulanan' },
+        { id: 'inv-001', date: 'June 1, 2024', amount: '$1.20', plan: 'Premium Monthly' },
+        { id: 'inv-002', date: 'May 1, 2024', amount: '$1.20', plan: 'Premium Monthly' },
+        { id: 'inv-003', date: 'April 1, 2024', amount: '$1.20', plan: 'Premium Monthly' },
     ];
 
   return (
@@ -21,31 +21,31 @@ export default function PaymentPage() {
             <Button variant="ghost" size="icon" className="absolute left-0" onClick={() => router.back()}>
                 <ArrowLeft className="h-6 w-6" />
             </Button>
-            <h1 className="text-2xl font-bold text-center">Pembayaran</h1>
+            <h1 className="text-2xl font-bold text-center">Payment</h1>
         </div>
 
       <div className="space-y-8">
         <Card>
           <CardHeader>
-              <CardTitle>Metode Pembayaran</CardTitle>
-              <CardDescription>Metode pembayaran utama Anda untuk langganan.</CardDescription>
+              <CardTitle>Payment Method</CardTitle>
+              <CardDescription>Your primary payment method for your subscription.</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex items-center space-x-4">
                 <CreditCard className="h-8 w-8 text-muted-foreground" />
                 <div className="flex-grow">
                     <p className="font-medium">Visa •••• 1234</p>
-                    <p className="text-sm text-muted-foreground">Berakhir pada 12/26</p>
+                    <p className="text-sm text-muted-foreground">Expires 12/26</p>
                 </div>
-                <Button variant="outline">Ubah</Button>
+                <Button variant="outline">Change</Button>
             </div>
           </CardContent>
         </Card>
         
         <Card>
             <CardHeader>
-              <CardTitle>Riwayat Tagihan</CardTitle>
-              <CardDescription>Lihat riwayat pembayaran langganan Anda.</CardDescription>
+              <CardTitle>Billing History</CardTitle>
+              <CardDescription>View your subscription payment history.</CardDescription>
             </CardHeader>
             <CardContent>
                 <div className="space-y-4">
@@ -58,7 +58,7 @@ export default function PaymentPage() {
                                 </div>
                                 <div className="text-right">
                                     <p className="font-semibold">{item.amount}</p>
-                                    <a href="#" className="text-sm text-primary hover:underline">Lihat Invoice</a>
+                                    <a href="#" className="text-sm text-primary hover:underline">View Invoice</a>
                                 </div>
                             </div>
                             {index < billingHistory.length - 1 && <Separator />}
