@@ -1,49 +1,73 @@
 
 'use client';
 import { Movie, movies } from '@/lib/data';
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, useMemo } from 'react';
 import { ShortsPlayer } from '@/components/shorts/shorts-player';
 import { useInView } from 'react-intersection-observer';
 
-export default function ShortsPage() {
-  const shortCount = 50; // Create a larger number of shorts for infinite looping illusion
+const SHORT_COUNT = 50; // Total number of shorts in the virtual list
+const RENDER_WINDOW = 3; // Number of items to render around the active one
 
-  const shorts = Array.from({ length: shortCount }, (_, i) => {
+export default function ShortsPage() {
+  const shorts = useMemo(() => Array.from({ length: SHORT_COUNT }, (_, i) => {
     const movieIndex = i % movies.length;
     const videoIndex = (i % 5) + 1;
     const originalMovie = movies[movieIndex];
     
     return {
       ...originalMovie,
-      id: (originalMovie.id * 1000) + i, // Create a unique ID for the short item
-      movieId: originalMovie.id, // Keep the original movie ID
+      id: (originalMovie.id * 1000) + i, 
+      movieId: originalMovie.id,
       videoUrl: `/video${videoIndex}.MP4`,
     };
-  });
+  }), []);
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const [activeShortId, setActiveShortId] = useState<number | null>(null);
+  const [activeShortIndex, setActiveShortIndex] = useState<number>(0);
 
   useEffect(() => {
-    // Set the first short as active on initial load
-    if (shorts.length > 0 && activeShortId === null) {
-      setActiveShortId(shorts[0].id);
+    if (shorts.length > 0 && activeShortIndex === 0) {
+      // Set the first short as active on initial load
+      setActiveShortIndex(0);
     }
-  }, [shorts, activeShortId]);
+  }, [shorts, activeShortIndex]);
+
+  const renderedShorts = useMemo(() => {
+    const startIndex = Math.max(0, activeShortIndex - Math.floor(RENDER_WINDOW / 2));
+    const endIndex = Math.min(shorts.length, startIndex + RENDER_WINDOW);
+    return shorts.slice(startIndex, endIndex).map((short, i) => ({
+      short,
+      index: startIndex + i,
+    }));
+  }, [activeShortIndex, shorts]);
 
   return (
     <div
       ref={containerRef}
       className="h-full snap-y snap-mandatory overflow-y-scroll overflow-x-hidden no-scrollbar"
     >
-      {shorts.map((short) => (
-        <ShortItem
-          key={short.id}
-          short={short}
-          isActive={activeShortId === short.id}
-          setActiveShortId={setActiveShortId}
-        />
-      ))}
+      {Array.from({ length: shorts.length }).map((_, index) => {
+        const item = renderedShorts.find(s => s.index === index);
+        const isActive = index === activeShortIndex;
+
+        return (
+          <div key={shorts[index].id} className="h-full w-full snap-start relative">
+            {item ? (
+              <ShortItem
+                short={item.short}
+                isActive={isActive}
+                onInView={() => {
+                  if (activeShortIndex !== index) {
+                    setActiveShortIndex(index);
+                  }
+                }}
+              />
+            ) : (
+              <div className="h-full w-full bg-black" /> // Placeholder for non-rendered items
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -51,11 +75,11 @@ export default function ShortsPage() {
 function ShortItem({
   short,
   isActive,
-  setActiveShortId,
+  onInView,
 }: {
   short: Movie & { id: number; videoUrl: string; movieId: number };
   isActive: boolean;
-  setActiveShortId: (id: number) => void;
+  onInView: () => void;
 }) {
   const { ref, inView } = useInView({
     threshold: 0.5,
@@ -63,12 +87,12 @@ function ShortItem({
 
   useEffect(() => {
     if (inView) {
-      setActiveShortId(short.id);
+      onInView();
     }
-  }, [inView, short.id, setActiveShortId]);
+  }, [inView, onInView]);
 
   return (
-    <div ref={ref} className="h-full w-full snap-start relative">
+    <div ref={ref} className="h-full w-full">
       <ShortsPlayer short={short} isActive={isActive} />
     </div>
   );

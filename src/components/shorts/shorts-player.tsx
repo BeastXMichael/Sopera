@@ -154,14 +154,23 @@ export function ShortsPlayer({
       video.play().catch((error) => {
         console.error('Video autoplay was prevented:', error);
         // Fallback to muted autoplay if unmuted fails
-        video.muted = true;
-        setIsMuted(true);
-        video.play();
+        if (video.muted === false) {
+            video.muted = true;
+            setIsMuted(true);
+            video.play();
+        }
       });
     } else {
       video.pause();
     }
   }, [isActive]);
+  
+  useEffect(() => {
+    const video = videoRef.current;
+    if(video && video.muted) {
+        setIsMuted(true);
+    }
+  }, []);
 
   const toggleMute = () => {
     if (videoRef.current) {
@@ -211,10 +220,9 @@ export function ShortsPlayer({
         ref={videoRef}
         src={short.videoUrl}
         loop
-        muted={isMuted}
         playsInline
         className="h-full w-full object-cover"
-        preload="auto"
+        preload="metadata"
         onClick={toggleMute}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
