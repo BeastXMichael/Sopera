@@ -9,7 +9,7 @@ const Logo = React.forwardRef<
   return (
     <Image
       ref={ref}
-      src="/logo.jpg"
+      src="/logo.png"
       alt="Sopera Logo"
       width={120}
       height={30}
