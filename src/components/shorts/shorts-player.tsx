@@ -1,6 +1,5 @@
 'use client';
 
-import { getImageUrl } from '@/lib/utils';
 import type { Movie } from '@/lib/data';
 import { ArrowLeft, Heart, MessageCircle, Send, Volume2, VolumeX } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
@@ -20,7 +19,6 @@ export function ShortsPlayer({
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isMuted, setIsMuted] = useState(true);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(12300);
   const router = useRouter();
@@ -31,21 +29,24 @@ export function ShortsPlayer({
     if (!video) return;
 
     if (isActive) {
-      video.currentTime = 0;
-      video
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
+      video.currentTime = 0; // Reset video to the beginning
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(error => {
+          // Autoplay was prevented. This can happen if the video is not muted.
+          console.error("Video autoplay failed:", error);
+        });
+      }
     } else {
       video.pause();
-      setIsPlaying(false);
     }
   }, [isActive]);
 
   const toggleMute = () => {
     if (videoRef.current) {
-      videoRef.current.muted = !videoRef.current.muted;
-      setIsMuted(videoRef.current.muted);
+      const currentlyMuted = !videoRef.current.muted;
+      videoRef.current.muted = currentlyMuted;
+      setIsMuted(currentlyMuted);
     }
   };
 

@@ -5,12 +5,11 @@ import { ShortsPlayer } from '@/components/shorts/shorts-player';
 import { useInView } from 'react-intersection-observer';
 
 export default function ShortsPage() {
-  const numVideos = 5;
   const shortCount = 50; // Create a larger number of shorts for infinite looping illusion
 
   const shorts = Array.from({ length: shortCount }, (_, i) => {
     const movieIndex = i % movies.length;
-    const videoIndex = i % numVideos;
+    const videoIndex = i % 5;
     const originalMovie = movies[movieIndex];
     
     return {
@@ -25,10 +24,10 @@ export default function ShortsPage() {
 
   useEffect(() => {
     // Set the first short as active on initial load
-    if (shorts.length > 0) {
+    if (shorts.length > 0 && activeShortId === null) {
       setActiveShortId(shorts[0].id);
     }
-  }, []);
+  }, [shorts, activeShortId]);
 
   return (
     <div
@@ -52,7 +51,7 @@ function ShortItem({
   isActive,
   setActiveShortId,
 }: {
-  short: typeof movies[0];
+  short: (typeof movies[0]) & { id: number };
   isActive: boolean;
   setActiveShortId: (id: number) => void;
 }) {
