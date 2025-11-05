@@ -31,6 +31,7 @@ export function ShortsPlayer({
     if (!video) return;
 
     if (isActive) {
+      video.currentTime = 0;
       video
         .play()
         .then(() => setIsPlaying(true))
@@ -100,12 +101,12 @@ export function ShortsPlayer({
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
 
       <div className="absolute top-4 left-4 z-10">
-        <Button variant="ghost" size="icon" onClick={handleBack} className="bg-black/30 hover:bg-black/50 text-white">
+        <Button variant="ghost" size="icon" onClick={handleBack} className="bg-black/30 hover:bg-black/50 text-white rounded-full">
           <ArrowLeft className="h-6 w-6" />
         </Button>
       </div>
 
-      <div className="absolute bottom-4 left-4 right-20 text-white z-10">
+      <div className="absolute bottom-16 left-4 right-20 text-white z-10">
         <Link href={`/movie/${short.id}`}>
             <h3 className="font-semibold hover:underline">{short.title}</h3>
         </Link>
@@ -114,7 +115,7 @@ export function ShortsPlayer({
         </p>
       </div>
 
-      <div className="absolute right-2 bottom-4 flex flex-col items-center gap-4 z-10">
+      <div className="absolute right-2 bottom-16 flex flex-col items-center gap-4 z-10">
         <Button variant="ghost" size="icon" onClick={handleLike} className="text-white h-12 w-12 flex-col gap-1">
           <Heart className={cn("h-7 w-7", isLiked && "fill-red-500 text-red-500")} />
           <span className="text-xs">{formatCount(likeCount)}</span>
@@ -129,7 +130,7 @@ export function ShortsPlayer({
       </div>
 
        <div className="absolute top-4 right-4 z-10">
-        <Button variant="ghost" size="icon" onClick={toggleMute} className="bg-black/30 hover:bg-black/50 text-white">
+        <Button variant="ghost" size="icon" onClick={toggleMute} className="bg-black/30 hover:bg-black/50 text-white rounded-full">
           {isMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
         </Button>
       </div>
